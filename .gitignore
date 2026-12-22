@@ -1,0 +1,8 @@
+out/
+bin/
+*.class
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+.idea/tasks.xml
+.DS_Store

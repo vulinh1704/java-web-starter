@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Java</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <img src="images/logo.svg" alt="" width="36" height="36">
+    <strong>Shop Java</strong>
+    <span class="status">Máy chủ đang chạy</span>
+  </header>
+
+  <main>
+    <section>
+      <h1>Trang web đầu tiên của bạn đã chạy</h1>
+      <p>Nhập tên để gửi một request tới servlet và xem câu trả lời do Java tạo ra.</p>
+      <form action="hello" method="get">
+        <label for="name">Tên của bạn</label>
+        <div class="row">
+          <input id="name" name="name" placeholder="Ví dụ: An" autocomplete="off" required>
+          <button>Gửi</button>
+        </div>
+      </form>
+    </section>
+
+    <aside>
+      <h2>Bắt đầu từ đâu?</h2>
+      <dl>
+        <dt>webapp/index.html</dt>
+        <dd>Trang đang mở. Sửa, lưu, nhấn F5.</dd>
+        <dt>controller/HelloServlet.java</dt>
+        <dd>Lớp Java trả lời form bên cạnh.</dd>
+        <dt>README.md</dt>
+        <dd>Giải thích từng thành phần của dự án.</dd>
+      </dl>
+    </aside>
+  </main>
+</body>
+</html>
