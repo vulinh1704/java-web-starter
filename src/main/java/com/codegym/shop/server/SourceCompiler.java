@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -27,7 +26,7 @@ class SourceCompiler {
 
     /** Biên dịch lần đầu. Code đang lỗi thì chờ người dùng sửa rồi thử lại. */
     Path compileUntilSuccess() throws IOException, InterruptedException {
-        deleteOldClasses();
+        deleteClassesOlderThan(Long.MAX_VALUE);
         while (!compile()) {
             System.out.println("Code đang lỗi, xem dòng error ở trên. Sửa rồi lưu lại, máy chủ sẽ tự chạy tiếp.");
             sources.waitForChange();
@@ -46,16 +45,24 @@ class SourceCompiler {
         for (Path file : sources.files()) {
             arguments.add(file.toString());
         }
-        return compiler.run(null, null, null, arguments.toArray(new String[0])) == 0;
+        long startedAt = System.currentTimeMillis();
+        boolean success = compiler.run(null, null, null, arguments.toArray(new String[0])) == 0;
+        if (success) {
+            // File .class không được ghi lại là của lớp đã đổi tên hoặc đã xóa.
+            deleteClassesOlderThan(startedAt);
+        }
+        return success;
     }
 
-    private void deleteOldClasses() throws IOException {
+    private void deleteClassesOlderThan(long time) throws IOException {
         if (!Files.exists(classes)) {
             return;
         }
         try (Stream<Path> files = Files.walk(classes)) {
-            for (Path file : files.sorted(Comparator.reverseOrder()).toList()) {
-                Files.delete(file);
+            for (Path file : files.filter(Files::isRegularFile).toList()) {
+                if (Files.getLastModifiedTime(file).toMillis() < time) {
+                    Files.delete(file);
+                }
             }
         }
     }

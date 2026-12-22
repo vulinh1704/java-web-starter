@@ -1,12 +1,10 @@
 package com.codegym.shop.server;
 
-import jakarta.servlet.ServletException;
 import org.apache.catalina.WebResourceRoot;
-import org.apache.catalina.connector.Request;
-import org.apache.catalina.connector.Response;
 import org.apache.catalina.core.StandardContext;
+import org.apache.catalina.core.StandardHost;
 import org.apache.catalina.startup.Tomcat;
-import org.apache.catalina.valves.ValveBase;
+import org.apache.catalina.valves.ErrorReportValve;
 import org.apache.catalina.webresources.DirResourceSet;
 import org.apache.catalina.webresources.StandardRoot;
 import org.apache.tomcat.util.scan.StandardJarScanFilter;
@@ -29,6 +27,7 @@ public class WebServer {
     // Chỉ hiện cảnh báo và lỗi, ẩn các dòng thông tin nội bộ của Tomcat.
     private static final Logger TOMCAT_LOG = Logger.getLogger("org.apache");
     private static final Logger SESSION_LOG = Logger.getLogger("org.apache.catalina.util.SessionIdGeneratorBase");
+    private static final Logger MAPPER_LOG = Logger.getLogger("org.apache.catalina.mapper.Mapper");
 
     private final int defaultPort;
     private final String contextPath;
@@ -51,6 +50,7 @@ public class WebServer {
 
         TOMCAT_LOG.setLevel(Level.WARNING);
         SESSION_LOG.setLevel(Level.SEVERE);
+        MAPPER_LOG.setLevel(Level.OFF);
 
         Tomcat tomcat = new Tomcat();
         tomcat.setBaseDir(project.resolve("out/tomcat").toString());
@@ -59,9 +59,14 @@ public class WebServer {
         tomcat.getServer().setPort(Ports.SHUTDOWN_PORT);
         tomcat.getServer().setShutdown(Ports.SHUTDOWN_COMMAND);
 
-        StandardContext app = addApplication(tomcat, project.resolve("src/main/webapp"), classes);
-        redirectRootTo(tomcat, contextPath + "/");
+        // Bật máy chủ trước, ứng dụng sau: ứng dụng có lỗi thì máy chủ vẫn sống để báo nguyên nhân.
+        StandardHost host = (StandardHost) tomcat.getHost();
+        AppLoader app = new AppLoader(contextPath);
+        host.getPipeline().addValve(new ErrorReportValve());
+        host.getPipeline().addValve(app);
+        host.setStartChildren(false);
         tomcat.start();
+        app.load(addApplication(tomcat, project.resolve("src/main/webapp"), classes));
 
         String url = "http://localhost:" + port + contextPath + "/";
         printBanner(url, port);
@@ -97,17 +102,16 @@ public class WebServer {
     }
 
     /** Code đổi thì nạp lại ứng dụng ở luồng riêng, không cần tắt bật máy chủ. */
-    private void startLiveReload(StandardContext app, SourceCompiler compiler, Path classes) throws IOException {
+    private void startLiveReload(AppLoader app, SourceCompiler compiler, Path classes) throws IOException {
         FileWatcher watcher = compiler != null ? compiler.sources() : new FileWatcher(classes, ".class");
         Thread thread = new Thread(() -> {
             try {
                 while (true) {
                     watcher.waitForChange();
-                    if (compiler == null || compiler.compile()) {
-                        app.reload();
-                        System.out.println("Đã cập nhật code mới, tải lại trang để xem.");
-                    } else {
+                    if (compiler != null && !compiler.compile()) {
                         System.out.println("Code đang lỗi, xem dòng error ở trên. Trang web vẫn chạy bản cũ.");
+                    } else if (app.load()) {
+                        System.out.println("Đã cập nhật code mới, tải lại trang để xem.");
                     }
                 }
             } catch (InterruptedException e) {
@@ -118,20 +122,6 @@ public class WebServer {
         }, "live-reload");
         thread.setDaemon(true);
         thread.start();
-    }
-
-    /** Mở http://localhost:8080/ thì chuyển sang địa chỉ của ứng dụng. */
-    private void redirectRootTo(Tomcat tomcat, String target) {
-        tomcat.getHost().getPipeline().addValve(new ValveBase(true) {
-            @Override
-            public void invoke(Request request, Response response) throws IOException, ServletException {
-                if (request.getRequestURI().equals("/")) {
-                    response.sendRedirect(target);
-                } else {
-                    getNext().invoke(request, response);
-                }
-            }
-        });
     }
 
     /** Tìm thư mục gốc của dự án, dù IDE chạy chương trình từ thư mục nào. */
