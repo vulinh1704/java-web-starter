@@ -10,7 +10,8 @@ import java.nio.charset.StandardCharsets;
 /** Xử lý lỗi hay gặp nhất khi chạy máy chủ: cổng đang bị dùng. */
 final class Ports {
 
-    static final int SHUTDOWN_PORT = 8005;
+    // Không dùng 8005 vì đó là cổng mặc định của Tomcat cài rời.
+    static final int SHUTDOWN_PORT = 18005;
     static final String SHUTDOWN_COMMAND = "SHUTDOWN-JAVA-WEB-STARTER";
 
     private Ports() {
@@ -45,7 +46,7 @@ final class Ports {
         throw new IllegalStateException("Các cổng từ " + start + " đến " + (start + 49) + " đều đang bị dùng.");
     }
 
-    private static boolean isFree(int port) {
+    static boolean isFree(int port) {
         try {
             new ServerSocket(port).close();
             return true;

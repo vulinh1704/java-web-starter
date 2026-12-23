@@ -76,6 +76,7 @@ Không cần đọc để học Servlet. Dành cho ai muốn biết Tomcat đư�
 | `WebServer` | Cấu hình Tomcat, nạp ứng dụng, mở trình duyệt |
 | `AppLoader` | Bật, nạp lại ứng dụng và báo nguyên nhân khi ứng dụng không khởi động được |
 | `Ports` | Tắt lần chạy trước, tìm cổng khác khi 8080 bị chiếm |
+| `PortOwner` | Cho biết chương trình nào đang chiếm cổng |
 | `SourceCompiler` | Biên dịch code khi chạy bằng `run.bat`, `run.sh` |
 | `FileWatcher` | Phát hiện code vừa đổi để nạp lại ứng dụng |
 | `RequestLogValve` | In mỗi request ra màn hình |
@@ -116,7 +117,7 @@ Mở <http://localhost:8080/shop/products>. Hai servlet không được dùng ch
 | Hiện tượng | Nguyên nhân và cách sửa |
 |---|---|
 | `Khong tim thay JDK` | Chưa cài JDK. Cài JDK 21 rồi chạy lại. |
-| Địa chỉ là 8081 thay vì 8080 | Cổng 8080 đang bị chương trình khác dùng. Dùng địa chỉ in trên màn hình là được. |
+| Địa chỉ là 8081 thay vì 8080 | Cổng 8080 đang bị chương trình khác dùng. Dùng địa chỉ in trên màn hình là được. Muốn quay về 8080 thì đóng chương trình có tên ghi trên màn hình rồi chạy lại. |
 | Lỗi 404 | Sai đường dẫn, thiếu `/shop`, hoặc chưa có servlet cho đường dẫn đó. |
 | Lỗi 405 | Servlet thiếu `doGet` hoặc `doPost` tương ứng với cách gửi. |
 | Lỗi 503 | Ứng dụng không khởi động được, ví dụ hai servlet trùng đường dẫn hoặc `@WebServlet` thiếu dấu `/`. Nguyên nhân ghi ngay trên trang. |

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720">
+  <style>
+    .steam path { animation: rise 4s ease-in-out infinite alternate; }
+    .steam path:last-child { animation-delay: -2s; }
+    @keyframes rise { to { transform: translateY(-16px); } }
+    @media (prefers-reduced-motion: reduce) { .steam path { animation: none; } }
+  </style>
+
+  <!-- Khói hình dấu ngoặc nhọn -->
+  <g class="steam" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 52c-48 0-38 34-38 60s-6 42-34 48c28 6 34 22 34 48s-10 60 38 60"/>
+    <path d="M378 52c48 0 38 34 38 60s6 42 34 48c-28 6-34 22-34 48s10 60-38 60"/>
+  </g>
+
+  <!-- Quai ly, thân ly, mặt cà phê -->
+  <path d="M500 420c120-20 130 170-30 180" fill="none" stroke="#1f3fe0" stroke-width="44"/>
+  <path d="M96 356h448l-34 364H130z" fill="#1f3fe0"/>
+  <path d="M400 356h144l-34 364H372z" fill="#1730b4"/>
+  <ellipse cx="320" cy="356" rx="224" ry="44" fill="#fff"/>
+  <ellipse cx="320" cy="360" rx="196" ry="32" fill="#4a2413"/>
+  <path d="M150 352c60-24 210-32 300-14-90-4-220 0-300 14z" fill="#7d4527"/>
+
+  <!-- Số 200 vẽ bằng nét nên máy nào cũng hiện giống nhau -->
+  <g fill="none" stroke="#ffd60a" stroke-width="34" stroke-linejoin="round">
+    <path d="M166 520c0-62 88-62 88 0 0 40-84 66-88 114h92"/>
+    <rect x="300" y="476" width="60" height="158" rx="30"/>
+    <rect x="406" y="476" width="60" height="158" rx="30"/>
+  </g>
+</svg>

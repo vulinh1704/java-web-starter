@@ -13,6 +13,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -42,6 +43,7 @@ public class WebServer {
         Path project = findProject();
         boolean restarted = Ports.stopPreviousServer(defaultPort);
         int port = Ports.firstFree(defaultPort);
+        Optional<PortOwner> portOwner = port == defaultPort ? Optional.empty() : PortOwner.of(defaultPort);
 
         // run.bat chạy với -Dshop.compile=true: máy chủ tự biên dịch src/main/java.
         // Chạy trong IDE: IDE đã biên dịch, chỉ cần dùng lại các file .class đó.
@@ -56,7 +58,8 @@ public class WebServer {
         tomcat.setBaseDir(project.resolve("out/tomcat").toString());
         tomcat.setPort(port);
         tomcat.getConnector();
-        tomcat.getServer().setPort(Ports.SHUTDOWN_PORT);
+        // -1: không mở cổng nhận lệnh tắt, máy chủ vẫn chạy bình thường.
+        tomcat.getServer().setPort(Ports.isFree(Ports.SHUTDOWN_PORT) ? Ports.SHUTDOWN_PORT : -1);
         tomcat.getServer().setShutdown(Ports.SHUTDOWN_COMMAND);
 
         // Bật máy chủ trước, ứng dụng sau: ứng dụng có lỗi thì máy chủ vẫn sống để báo nguyên nhân.
@@ -69,7 +72,7 @@ public class WebServer {
         app.load(addApplication(tomcat, project.resolve("src/main/webapp"), classes));
 
         String url = "http://localhost:" + port + contextPath + "/";
-        printBanner(url, port);
+        printBanner(url, port, portOwner);
         if (!restarted) {
             openBrowser(url);
         }
@@ -140,14 +143,23 @@ public class WebServer {
         return Path.of(WebServer.class.getProtectionDomain().getCodeSource().getLocation().toURI());
     }
 
-    private void printBanner(String url, int port) {
+    private void printBanner(String url, int port, Optional<PortOwner> portOwner) {
         System.out.println();
         System.out.println("  Trang web đang chạy tại  " + url);
         if (port != defaultPort) {
-            System.out.println("  Cổng " + defaultPort + " đang bị chương trình khác dùng nên đã chuyển sang cổng " + port + ".");
+            printPortOwner(port, portOwner);
         }
         System.out.println("  Tắt máy chủ: nhấn Ctrl + C hoặc nút Stop.");
         System.out.println();
+    }
+
+    /** Cho biết chương trình nào đang giữ cổng mặc định và cách lấy lại cổng đó. */
+    private void printPortOwner(int port, Optional<PortOwner> owner) {
+        String name = owner.map(o -> o.name() + " (PID " + o.pid() + ")").orElse("chương trình khác");
+        System.out.println("  Cổng " + defaultPort + " đang bị " + name + " dùng nên đã chuyển sang cổng " + port + ".");
+        System.out.println("  Muốn dùng lại cổng " + defaultPort + ": đóng chương trình đó rồi chạy lại dự án.");
+        owner.flatMap(PortOwner::stopCommand).ifPresent(command ->
+                System.out.println("  Không thấy cửa sổ để đóng thì gõ:  " + command));
     }
 
     private static void openBrowser(String url) {

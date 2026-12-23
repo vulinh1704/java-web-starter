@@ -8,36 +8,18 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <img src="images/logo.svg" alt="" width="36" height="36">
-    <strong>Shop Java</strong>
-    <span class="status">Máy chủ đang chạy</span>
-  </header>
-
   <main>
-    <section>
-      <h1>Trang web đầu tiên của bạn đã chạy</h1>
-      <p>Nhập tên để gửi một request tới servlet và xem câu trả lời do Java tạo ra.</p>
-      <form action="hello" method="get">
-        <label for="name">Tên của bạn</label>
-        <div class="row">
-          <input id="name" name="name" placeholder="Ví dụ: An" autocomplete="off" required>
-          <button>Gửi</button>
-        </div>
-      </form>
-    </section>
+    <h1>Máy chủ<br>chạy rồi!</h1>
 
-    <aside>
-      <h2>Bắt đầu từ đâu?</h2>
-      <dl>
-        <dt>webapp/index.html</dt>
-        <dd>Trang đang mở. Sửa, lưu, nhấn F5.</dd>
-        <dt>controller/HelloServlet.java</dt>
-        <dd>Lớp Java trả lời form bên cạnh.</dd>
-        <dt>README.md</dt>
-        <dd>Giải thích từng thành phần của dự án.</dd>
-      </dl>
-    </aside>
+    <form action="hello" method="get">
+      <label for="name">Tên bạn là gì? Java sẽ chào bạn.</label>
+      <input id="name" name="name" placeholder="An" autocomplete="off" required>
+      <button>Gửi</button>
+    </form>
+
+    <p>Trang này nằm ở <code>webapp/index.html</code>. Sửa thử một chữ, lưu lại rồi nhấn F5.</p>
   </main>
+
+  <img src="images/coffee.svg" alt="Ly cà phê in số 200, mã HTTP báo thành công">
 </body>
 </html>
