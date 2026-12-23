@@ -1,4 +1,4 @@
-package com.codegym.shop.server;
+package server;
 
 import org.apache.catalina.WebResourceRoot;
 import org.apache.catalina.core.StandardContext;

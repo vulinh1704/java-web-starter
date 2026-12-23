@@ -27,4 +27,4 @@ dependencies {
     }
 }
 
-apply from: '../gradle/libs.gradle'
+apply from: '../tools/gradle/libs.gradle'

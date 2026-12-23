@@ -1,4 +1,4 @@
-package com.codegym.shop.server;
+package server;
 
 import javax.tools.JavaCompiler;
 import javax.tools.ToolProvider;

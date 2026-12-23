@@ -18,7 +18,7 @@ if not defined JDK (
   exit /b 1
 )
 
-"%JDK%javac" -encoding UTF-8 -d out\boot -cp "lib/*" -sourcepath src/main/java src/main/java/com/codegym/shop/Main.java
+"%JDK%javac" -encoding UTF-8 -d out\boot -cp "lib/*" -sourcepath "src/main/java;tools/java" src/main/java/com/codegym/shop/Main.java
 if errorlevel 1 (
   echo.
   echo   Can JDK 17 tro len. Ban dang dung:

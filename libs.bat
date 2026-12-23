@@ -19,7 +19,7 @@ if not defined JDK (
 )
 
 echo   Dang tai thu vien khai bao trong lib\build.gradle. Lan dau cho them vai phut de tai Gradle.
-"%JDK%java" -Dorg.gradle.daemon.idletimeout=120000 -jar gradle\wrapper\gradle-wrapper.jar -p lib -q libs
+"%JDK%java" -Dorg.gradle.daemon.idletimeout=120000 -jar tools\gradle\wrapper\gradle-wrapper.jar -p lib -q libs
 if errorlevel 1 (
   echo.
   echo   Chua tai duoc. Doc dong "What went wrong" o tren: thuong la sai ten, sai phien ban hoac mat mang.

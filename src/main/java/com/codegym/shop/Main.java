@@ -1,6 +1,6 @@
 package com.codegym.shop;
 
-import com.codegym.shop.server.WebServer;
+import server.WebServer;
 
 /** Điểm bắt đầu của ứng dụng. Bấm Run ở đây để bật máy chủ web. */
 public class Main {

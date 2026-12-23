@@ -1,4 +1,4 @@
-package com.codegym.shop.server;
+package server;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

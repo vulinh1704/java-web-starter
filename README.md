@@ -41,23 +41,28 @@ Cài xong phải **mở terminal mới** rồi kiểm tra lại.
 
 ## Cấu trúc dự án
 
-```
-java-web-starter
-├─ src/main/java/com/codegym/shop
-│  ├─ Main.java                    bật máy chủ
-│  ├─ controller/HelloServlet.java servlet mẫu
-│  └─ server/                      phần bật Tomcat, không cần sửa
-├─ src/main/webapp
-│  ├─ index.html                   trang chủ
-│  ├─ css/  images/                file giao diện
-├─ lib/                            Tomcat và các thư viện (.jar)
-│  └─ build.gradle                 danh sách thư viện, thêm thư viện ở đây
-├─ run.bat, run.sh                 chạy không cần IDE
-├─ libs.bat, libs.sh, gradle/      tải thư viện khai báo trong lib/build.gradle
-└─ .vscode/, .idea/                cấu hình sẵn cho VS Code và IntelliJ
-```
+**Bạn viết ở đây**
 
-Bạn chỉ làm việc ở hai nơi: **`controller`** (viết Java) và **`webapp`** (viết giao diện).
+| Vị trí | Dùng để |
+|---|---|
+| `src/main/java/com/codegym/shop/controller` | Viết servlet, mỗi chức năng một lớp Java. Xem mẫu `HelloServlet`. |
+| `src/main/webapp` | Viết giao diện: HTML, CSS, ảnh, JSP. Trang chủ là `index.html`. |
+| `lib/build.gradle` | Thêm thư viện, mỗi thư viện một dòng. |
+
+**Bấm để chạy**
+
+| Vị trí | Dùng để |
+|---|---|
+| `run.bat`, `run.sh` | Chạy dự án. Trong IDE thì bấm Run ở `Main.java`. |
+| `libs.bat`, `libs.sh` | Tải thư viện, chỉ chạy khi vừa sửa `lib/build.gradle`. |
+
+**Để nguyên**
+
+| Vị trí | Dùng để |
+|---|---|
+| `lib/*.jar` | Tomcat và các thư viện, `libs.bat` tự tải về đây. |
+| `tools` | Phần bật Tomcat và tải thư viện, đã cấu hình sẵn. |
+| `.vscode`, `.idea` | Cấu hình sẵn cho VS Code và IntelliJ. |
 
 ## Giải thích các thành phần
 
@@ -86,7 +91,7 @@ sequenceDiagram
 | **`/shop`** | Tên ứng dụng trên địa chỉ (context path), khai báo trong `Main.java`. |
 | **`Main.java`** | Điểm bắt đầu của chương trình, bật Tomcat bằng một dòng lệnh. |
 
-### Thư mục `server/`
+### Thư mục `tools/java/server`
 
 Không cần đọc để học Servlet. Dành cho ai muốn biết Tomcat được bật thế nào:
 

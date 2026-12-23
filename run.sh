@@ -1,5 +1,6 @@
 #!/bin/sh
-# Chạy trên macOS và Linux: sh run.sh
+# Chạy trên macOS, Linux và Git Bash: sh run.sh
 cd "$(dirname "$0")" || exit 1
-javac -encoding UTF-8 -d out/boot -cp "lib/*" -sourcepath src/main/java src/main/java/com/codegym/shop/Main.java || exit 1
-exec java -Dshop.compile=true -cp "out/boot:lib/*" com.codegym.shop.Main
+case "$(uname)" in MINGW*|MSYS*|CYGWIN*) S=";" ;; *) S=":" ;; esac
+javac -encoding UTF-8 -d out/boot -cp "lib/*" -sourcepath "src/main/java${S}tools/java" src/main/java/com/codegym/shop/Main.java || exit 1
+exec java -Dshop.compile=true -cp "out/boot${S}lib/*" com.codegym.shop.Main

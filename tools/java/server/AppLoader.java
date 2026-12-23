@@ -1,4 +1,4 @@
-package com.codegym.shop.server;
+package server;
 
 import jakarta.servlet.ServletException;
 import org.apache.catalina.LifecycleException;

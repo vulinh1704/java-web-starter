@@ -1,4 +1,4 @@
-package com.codegym.shop.server;
+package server;
 
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
