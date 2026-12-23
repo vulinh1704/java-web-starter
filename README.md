@@ -4,7 +4,24 @@ Dự án mẫu để học Java web (Servlet, JSP, JDBC). Tomcat và mọi thư 
 
 ## Chạy dự án
 
-**Cần có:** JDK 17 trở lên, khuyên dùng [JDK 21](https://adoptium.net).
+### Chuẩn bị: JDK 17 trở lên
+
+JDK **không** nằm trong dự án, máy phải có sẵn. Mở terminal và kiểm tra:
+
+```
+javac -version
+```
+
+Hiện số 17 trở lên là được. Số nhỏ hơn hoặc báo không tìm thấy lệnh thì cài JDK 21:
+
+| Hệ điều hành | Cách cài |
+|---|---|
+| Windows | Gõ `winget install EclipseAdoptium.Temurin.21.JDK`, hoặc tải file `.msi` tại [adoptium.net](https://adoptium.net/temurin/releases/?version=21) |
+| macOS | Tải file `.pkg` tại [adoptium.net](https://adoptium.net/temurin/releases/?version=21) |
+
+Cài xong phải **mở terminal mới** rồi kiểm tra lại.
+
+### Các bước
 
 1. Tải dự án: bấm **Code → Download ZIP** rồi giải nén, hoặc dùng Git:
 
@@ -34,7 +51,9 @@ java-web-starter
 │  ├─ index.html                   trang chủ
 │  ├─ css/  images/                file giao diện
 ├─ lib/                            Tomcat và các thư viện (.jar)
+│  └─ build.gradle                 danh sách thư viện, thêm thư viện ở đây
 ├─ run.bat, run.sh                 chạy không cần IDE
+├─ libs.bat, libs.sh, gradle/      tải thư viện khai báo trong lib/build.gradle
 └─ .vscode/, .idea/                cấu hình sẵn cho VS Code và IntelliJ
 ```
 
@@ -112,12 +131,44 @@ public class ProductServlet extends HttpServlet {
 
 Mở <http://localhost:8080/shop/products>. Hai servlet không được dùng chung một đường dẫn.
 
+## Thêm thư viện
+
+Servlet, JSP, JSTL và trình kết nối MySQL đã có sẵn. Cần thêm thư viện khác, ví dụ `jbcrypt` để mã hóa mật khẩu:
+
+1. Tìm thư viện trên [mvnrepository.com](https://mvnrepository.com), chọn phiên bản, chép dòng ở thẻ Gradle vào `lib/build.gradle`:
+
+   ```groovy
+   dependencies {
+       // Thêm thư viện mới ở đây:
+       implementation 'org.mindrot:jbcrypt:0.4'
+
+       // ... các dòng có sẵn
+   }
+   ```
+
+2. Tải về thư mục `lib`:
+
+   ```
+   .\libs.bat
+   ```
+
+   macOS, Linux: `sh libs.sh`. Lần đầu lệnh này tự tải Gradle (khoảng 135 MB), các lần sau thì không.
+
+3. Chạy lại dự án. VS Code và IntelliJ tự nhận thư viện mới trong `lib`.
+
+Đổi phiên bản: sửa số trong `lib/build.gradle` rồi chạy lại lệnh trên, file cũ được thay bằng file mới. Bỏ thư viện: xóa dòng khai báo và xóa file `.jar` trong `lib`. Nhớ commit cả thư mục `lib`.
+
+Không có mạng: chép thẳng file `.jar` vào `lib` rồi chạy lại.
+
 ## Lỗi thường gặp
 
 | Hiện tượng | Nguyên nhân và cách sửa |
 |---|---|
-| `Khong tim thay JDK` | Chưa cài JDK. Cài JDK 21 rồi chạy lại. |
+| `Khong tim thay JDK`, `javac: command not found` | Chưa cài JDK. Xem phần [Chuẩn bị](#chuẩn-bị-jdk-17-trở-lên) rồi chạy lại. |
+| `Can JDK 17 tro len` | JDK trên máy quá cũ. Cài JDK 21, rồi trỏ `JAVA_HOME` sang bản mới nếu máy đang đặt biến này. |
 | Địa chỉ là 8081 thay vì 8080 | Cổng 8080 đang bị chương trình khác dùng. Dùng địa chỉ in trên màn hình là được. Muốn quay về 8080 thì đóng chương trình có tên ghi trên màn hình rồi chạy lại. |
+| `package ... does not exist` với thư viện vừa thêm | Chưa chạy `libs.bat`, hoặc chưa chạy lại dự án. |
+| `Could not find ...` khi chạy `libs.bat` | Sai tên hoặc sai phiên bản trong `lib/build.gradle`. |
 | Lỗi 404 | Sai đường dẫn, thiếu `/shop`, hoặc chưa có servlet cho đường dẫn đó. |
 | Lỗi 405 | Servlet thiếu `doGet` hoặc `doPost` tương ứng với cách gửi. |
 | Lỗi 503 | Ứng dụng không khởi động được, ví dụ hai servlet trùng đường dẫn hoặc `@WebServlet` thiếu dấu `/`. Nguyên nhân ghi ngay trên trang. |

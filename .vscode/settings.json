@@ -2,7 +2,10 @@
   "java.project.sourcePaths": ["src/main/java"],
   "java.project.outputPath": "bin",
   "java.project.referencedLibraries": ["lib/**/*.jar"],
+  "java.import.gradle.enabled": false,
+  "java.gradle.buildServer.enabled": "off",
+  "gradle.autoDetect": "off",
   "java.debug.settings.hotCodeReplace": "never",
   "files.encoding": "utf8",
-  "files.exclude": { "bin": true, "out": true }
+  "files.exclude": { "bin": true, "out": true, ".gradle": true }
 }

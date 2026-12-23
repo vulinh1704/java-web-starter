@@ -1,0 +1,30 @@
+// Danh sách thư viện của dự án.
+//
+// Thêm thư viện:
+//   1. Tìm trên https://mvnrepository.com, chọn phiên bản, chép dòng ở thẻ Gradle vào khối dependencies.
+//   2. Chạy libs.bat (macOS, Linux: sh libs.sh) ở thư mục gốc của dự án để tải về thư mục lib.
+//   3. Chạy lại dự án.
+
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Thêm thư viện mới ở đây:
+
+
+    // Có sẵn trong thư mục lib, không cần sửa.
+    implementation 'org.apache.tomcat.embed:tomcat-embed-core:10.1.63'
+    implementation 'org.apache.tomcat.embed:tomcat-embed-jasper:10.1.63'
+    implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.2'
+    implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'
+    implementation('com.mysql:mysql-connector-j:9.7.0') {
+        exclude group: 'com.google.protobuf'
+    }
+}
+
+apply from: '../gradle/libs.gradle'

@@ -1,5 +1,6 @@
 out/
 bin/
+.gradle/
 *.class
 .idea/workspace.xml
 .idea/shelf/

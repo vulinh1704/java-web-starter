@@ -1,0 +1,47 @@
+// Phần xử lý của libs.bat và libs.sh: tải thư viện khai báo trong lib/build.gradle. Không cần sửa file này.
+
+configurations {
+    allLibs {
+        canBeConsumed = false
+        extendsFrom implementation, compileOnly, runtimeOnly
+        // Tomcat đã có sẵn hai phần này.
+        exclude group: 'jakarta.servlet', module: 'jakarta.servlet-api'
+        exclude group: 'jakarta.el', module: 'jakarta.el-api'
+    }
+}
+
+tasks.register('libs') {
+    def folder = projectDir
+    def libs = configurations.allLibs.incoming.artifacts
+    doLast {
+        def wanted = [] as Set
+        def changes = 0
+
+        libs.artifacts.each { artifact ->
+            def jar = artifact.file
+            wanted << jar.name
+            // Bản khác của cùng thư viện phải bỏ đi, hai bản cùng lúc sẽ gây lỗi khó tìm.
+            def module = artifact.id.componentIdentifier.module
+            folder.listFiles().findAll { it.name ==~ /\Q${module}\E-\d.*\.jar/ && it.name != jar.name }.each {
+                if (!it.delete()) {
+                    throw new GradleException("Khong xoa duoc ${it.name}. Hay tat du an dang chay roi go lai lenh nay.")
+                }
+                println "  - ${it.name}"
+                changes++
+            }
+            def target = new File(folder, jar.name)
+            if (!target.exists()) {
+                target.bytes = jar.bytes
+                println "  + ${jar.name}"
+                changes++
+            }
+        }
+
+        // Không tự xóa file người dùng tự chép vào.
+        folder.listFiles().findAll { it.name.endsWith('.jar') && !(it.name in wanted) }.each {
+            println "  ? ${it.name} khong co trong lib/build.gradle. Khong dung nua thi xoa file nay trong thu muc lib."
+        }
+        // Thông báo không dấu vì cửa sổ dòng lệnh Windows có thể không hiện được tiếng Việt.
+        println changes ? '\nXong. Chay lai du an de dung thu vien moi.' : '\nThu muc lib da du thu vien, khong co gi thay doi.'
+    }
+}

@@ -13,4 +13,4 @@ Các file được tải nguyên bản từ Maven Central. Giấy phép của m�
 | `jakarta.servlet.jsp.jstl-3.0.1.jar` | Phần chạy của JSTL (`<c:forEach>`, `<c:out>`) | EPL 2.0 hoặc GPL 2 kèm Classpath Exception |
 | `mysql-connector-j-9.7.0.jar` | Kết nối Java với MySQL qua JDBC ([mã nguồn](https://github.com/mysql/mysql-connector-j)) | GPL 2 kèm Universal FOSS Exception |
 
-Muốn thêm thư viện: chép file `.jar` vào thư mục này rồi chạy lại.
+Muốn thêm thư viện: khai báo trong [build.gradle](build.gradle), chạy `libs.bat` ở thư mục gốc rồi chạy lại dự án. Xem phần Thêm thư viện trong [README](../README.md#thêm-thư-viện).
