@@ -3,6 +3,7 @@ package com.codegym.shop.server;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.NetworkInterface;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
@@ -13,6 +14,8 @@ final class Ports {
     // Không dùng 8005 vì đó là cổng mặc định của Tomcat cài rời.
     static final int SHUTDOWN_PORT = 18005;
     static final String SHUTDOWN_COMMAND = "SHUTDOWN-JAVA-WEB-STARTER";
+
+    private static final boolean WINDOWS = System.getProperty("os.name").toLowerCase().contains("win");
 
     private Ports() {
     }
@@ -46,9 +49,31 @@ final class Ports {
         throw new IllegalStateException("Các cổng từ " + start + " đến " + (start + 49) + " đều đang bị dùng.");
     }
 
+    /**
+     * Thử mở cổng ở địa chỉ chung, rồi ở từng địa chỉ của localhost. Riêng macOS và Linux còn thử kết nối vào cổng,
+     * vì macOS vẫn cho mở một cổng đang có chương trình khác dùng.
+     */
     static boolean isFree(int port) {
         try {
             new ServerSocket(port).close();
+            for (InetAddress address : InetAddress.getAllByName("localhost")) {
+                if (NetworkInterface.getByInetAddress(address) == null) {
+                    continue;
+                }
+                new ServerSocket(port, 1, address).close();
+                if (!WINDOWS && answers(address, port)) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    private static boolean answers(InetAddress address, int port) {
+        try (Socket socket = new Socket()) {
+            socket.connect(new InetSocketAddress(address, port), 500);
             return true;
         } catch (IOException e) {
             return false;
