@@ -1,5 +1,6 @@
 package server;
 
+import org.apache.catalina.Lifecycle;
 import org.apache.catalina.WebResourceRoot;
 import org.apache.catalina.core.StandardContext;
 import org.apache.catalina.core.StandardHost;
@@ -83,8 +84,7 @@ public class WebServer {
         // Tên rỗng: ứng dụng nằm ngay ở gốc, @WebServlet("/hello") mở bằng địa chỉ /hello.
         StandardContext app = (StandardContext) tomcat.addWebapp("", webapp.toString());
         app.setParentClassLoader(WebServer.class.getClassLoader());
-        app.setRequestCharacterEncoding("UTF-8");
-        app.setResponseCharacterEncoding("UTF-8");
+        app.addLifecycleListener(event -> useUtf8(app, event.getType()));
 
         app.setClearReferencesThreadLocals(false);
         app.setClearReferencesRmiTargets(false);
@@ -101,6 +101,22 @@ public class WebServer {
         app.setResources(resources);
         app.getPipeline().addValve(new RequestLogValve());
         return app;
+    }
+
+    /**
+     * Đọc form và ghi trang bằng UTF-8, nếu không tiếng Việt gửi bằng POST sẽ bị vỡ chữ.
+     * Phải đặt sau bước đọc cấu hình, vì bước đó xóa giá trị đặt trước. Có khai báo trong web.xml thì giữ nguyên.
+     */
+    private static void useUtf8(StandardContext app, String event) {
+        if (!Lifecycle.CONFIGURE_START_EVENT.equals(event)) {
+            return;
+        }
+        if (app.getRequestCharacterEncoding() == null) {
+            app.setRequestCharacterEncoding("UTF-8");
+        }
+        if (app.getResponseCharacterEncoding() == null) {
+            app.setResponseCharacterEncoding("UTF-8");
+        }
     }
 
     /** Code đổi thì nạp lại ứng dụng ở luồng riêng, không cần tắt bật máy chủ. */
