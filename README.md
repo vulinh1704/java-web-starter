@@ -53,14 +53,14 @@ Cài xong phải **mở terminal mới** rồi kiểm tra lại.
 
 | Vị trí | Dùng để |
 |---|---|
-| `run.bat`, `run.sh` | Chạy dự án. Trong IDE thì bấm Run ở `Main.java`. |
-| `libs.bat`, `libs.sh` | Tải thư viện, chỉ chạy khi vừa sửa `lib/build.gradle`. |
+| `run.bat`, `run.sh` | Chạy dự án. Vừa sửa `lib/build.gradle` thì tự tải thư viện rồi mới chạy. |
+| `libs.bat`, `libs.sh` | Chỉ tải thư viện. Dùng khi bạn chạy dự án bằng nút Run của VS Code, IntelliJ. |
 
 **Để nguyên**
 
 | Vị trí | Dùng để |
 |---|---|
-| `lib/*.jar` | Tomcat và các thư viện, `libs.bat` tự tải về đây. |
+| `lib/*.jar` | Tomcat và các thư viện, tự tải về đây. |
 | `tools` | Phần bật Tomcat và tải thư viện, đã cấu hình sẵn. |
 | `.vscode`, `.idea` | Cấu hình sẵn cho VS Code và IntelliJ. |
 
@@ -151,17 +151,17 @@ Servlet, JSP, JSTL và trình kết nối MySQL đã có sẵn. Cần thêm thư
    }
    ```
 
-2. Tải về thư mục `lib`:
+2. Lưu file rồi chạy lại dự án:
 
    ```
-   .\libs.bat
+   .\run.bat
    ```
 
-   macOS, Linux: `sh libs.sh`. Lần đầu lệnh này tự tải Gradle (khoảng 135 MB), các lần sau thì không.
+   macOS, Linux: `sh run.sh`. Thấy `lib/build.gradle` vừa đổi, lệnh này tự tải thư viện về thư mục `lib` rồi mới chạy. Lần đầu nó tải thêm Gradle (khoảng 135 MB), các lần sau thì không.
 
-3. Chạy lại dự án. VS Code và IntelliJ tự nhận thư viện mới trong `lib`.
+Chạy bằng nút Run của VS Code hoặc IntelliJ thì chạy `.\libs.bat` (macOS, Linux: `sh libs.sh`) trước, rồi mới bấm Run.
 
-Đổi phiên bản: sửa số trong `lib/build.gradle` rồi chạy lại lệnh trên, file cũ được thay bằng file mới. Bỏ thư viện: xóa dòng khai báo và xóa file `.jar` trong `lib`. Nhớ commit cả thư mục `lib`.
+Đổi phiên bản: sửa số trong `lib/build.gradle` rồi làm lại bước 2, file cũ được thay bằng file mới. Bỏ thư viện: xóa dòng khai báo và xóa file `.jar` trong `lib`. Nhớ commit cả thư mục `lib`.
 
 Không có mạng: chép thẳng file `.jar` vào `lib` rồi chạy lại.
 
@@ -172,8 +172,8 @@ Không có mạng: chép thẳng file `.jar` vào `lib` rồi chạy lại.
 | `Khong tim thay JDK`, `javac: command not found` | Chưa cài JDK. Xem phần [Chuẩn bị](#chuẩn-bị-jdk-17-trở-lên) rồi chạy lại. |
 | `Can JDK 17 tro len` | JDK trên máy quá cũ. Cài JDK 21, rồi trỏ `JAVA_HOME` sang bản mới nếu máy đang đặt biến này. |
 | Địa chỉ là 8081 thay vì 8080 | Cổng 8080 đang bị chương trình khác dùng. Dùng địa chỉ in trên màn hình là được. Muốn quay về 8080 thì đóng chương trình có tên ghi trên màn hình rồi chạy lại. |
-| `package ... does not exist` với thư viện vừa thêm | Chưa chạy `libs.bat`, hoặc chưa chạy lại dự án. |
-| `Could not find ...` khi chạy `libs.bat` | Sai tên hoặc sai phiên bản trong `lib/build.gradle`. |
+| `package ... does not exist` với thư viện vừa thêm | Chưa chạy lại `run.bat`. Dùng nút Run của IDE thì chạy `libs.bat` trước. |
+| `Could not find ...` khi tải thư viện | Sai tên hoặc sai phiên bản trong `lib/build.gradle`. |
 | Lỗi 404 | Sai đường dẫn, thiếu `/shop`, hoặc chưa có servlet cho đường dẫn đó. |
 | Lỗi 405 | Servlet thiếu `doGet` hoặc `doPost` tương ứng với cách gửi. |
 | Lỗi 503 | Ứng dụng không khởi động được, ví dụ hai servlet trùng đường dẫn hoặc `@WebServlet` thiếu dấu `/`. Nguyên nhân ghi ngay trên trang. |

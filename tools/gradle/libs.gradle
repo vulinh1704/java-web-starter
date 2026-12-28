@@ -1,4 +1,4 @@
-// Phần xử lý của libs.bat và libs.sh: tải thư viện khai báo trong lib/build.gradle. Không cần sửa file này.
+// Phần xử lý của run.bat, libs.bat (run.sh, libs.sh): tải thư viện khai báo trong lib/build.gradle. Không cần sửa file này.
 
 configurations {
     allLibs {
@@ -10,8 +10,21 @@ configurations {
     }
 }
 
+// Tắt lần chạy trước của dự án, vì Windows không cho xóa file .jar đang được dùng. Cổng và lệnh giống trong Ports.java.
+def stopRunning = {
+    try {
+        new Socket(InetAddress.loopbackAddress, 18005).withCloseable { it.outputStream << 'SHUTDOWN-JAVA-WEB-STARTER' }
+    } catch (IOException ignored) {
+        // Không có lần chạy nào.
+    }
+}
+
 tasks.register('libs') {
     def folder = projectDir
+    def declared = file('build.gradle')
+    // Bản sao danh sách thư viện đã tải. run.bat so với build.gradle để biết có cần tải không.
+    def installed = file('../tools/gradle/installed.txt')
+    def fromRun = project.hasProperty('run')
     def libs = configurations.allLibs.incoming.artifacts
     doLast {
         def wanted = [] as Set
@@ -23,7 +36,15 @@ tasks.register('libs') {
             // Bản khác của cùng thư viện phải bỏ đi, hai bản cùng lúc sẽ gây lỗi khó tìm.
             def module = artifact.id.componentIdentifier.module
             folder.listFiles().findAll { it.name ==~ /\Q${module}\E-\d.*\.jar/ && it.name != jar.name }.each {
-                if (!it.delete()) {
+                def deleted = it.delete()
+                if (!deleted && fromRun) {
+                    stopRunning()
+                    for (int i = 0; i < 50 && !deleted; i++) {
+                        sleep(100)
+                        deleted = it.delete()
+                    }
+                }
+                if (!deleted) {
                     throw new GradleException("Khong xoa duoc ${it.name}. Hay tat du an dang chay roi go lai lenh nay.")
                 }
                 println "  - ${it.name}"
@@ -41,7 +62,8 @@ tasks.register('libs') {
         folder.listFiles().findAll { it.name.endsWith('.jar') && !(it.name in wanted) }.each {
             println "  ? ${it.name} khong co trong lib/build.gradle. Khong dung nua thi xoa file nay trong thu muc lib."
         }
+        installed.bytes = declared.bytes
         // Thông báo không dấu vì cửa sổ dòng lệnh Windows có thể không hiện được tiếng Việt.
-        println changes ? '\nXong. Chay lai du an de dung thu vien moi.' : '\nThu muc lib da du thu vien, khong co gi thay doi.'
+        println changes ? (fromRun ? '\nXong.' : '\nXong. Chay lai du an de dung thu vien moi.') : '\nThu muc lib da du thu vien, khong co gi thay doi.'
     }
 }

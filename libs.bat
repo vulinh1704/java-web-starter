@@ -18,13 +18,18 @@ if not defined JDK (
   exit /b 1
 )
 
+rem run.bat goi file nay voi tham so "run": khong dung lai cho bam phim.
+set "RUN="
+if "%~1"=="run" set "RUN=-Prun"
+
 echo   Dang tai thu vien khai bao trong lib\build.gradle. Lan dau cho them vai phut de tai Gradle.
-"%JDK%java" -Dorg.gradle.daemon.idletimeout=120000 -jar tools\gradle\wrapper\gradle-wrapper.jar -p lib -q libs
+"%JDK%java" -Dorg.gradle.daemon.idletimeout=120000 -jar tools\gradle\wrapper\gradle-wrapper.jar -p lib -q libs %RUN%
 if errorlevel 1 (
   echo.
   echo   Chua tai duoc. Doc dong "What went wrong" o tren: thuong la sai ten, sai phien ban hoac mat mang.
+  if defined RUN echo   Du an van chay voi cac thu vien da co.
   set "FAILED=1"
 )
 echo.
-pause
+if not defined RUN pause
 if defined FAILED exit /b 1

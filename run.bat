@@ -18,6 +18,13 @@ if not defined JDK (
   exit /b 1
 )
 
+rem lib\build.gradle vua doi thi tai thu vien truoc khi chay.
+"%SystemRoot%\System32\fc.exe" /b lib\build.gradle tools\gradle\installed.txt > nul 2>&1
+if errorlevel 1 (
+  call "%~dp0libs.bat" run
+  title Java Web Starter
+)
+
 "%JDK%javac" -encoding UTF-8 -d out\boot -cp "lib/*" -sourcepath "src/main/java;tools/java" src/main/java/com/codegym/shop/Main.java
 if errorlevel 1 (
   echo.

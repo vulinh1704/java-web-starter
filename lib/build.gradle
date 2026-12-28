@@ -2,8 +2,8 @@
 //
 // Thêm thư viện:
 //   1. Tìm trên https://mvnrepository.com, chọn phiên bản, chép dòng ở thẻ Gradle vào khối dependencies.
-//   2. Chạy libs.bat (macOS, Linux: sh libs.sh) ở thư mục gốc của dự án để tải về thư mục lib.
-//   3. Chạy lại dự án.
+//   2. Lưu file rồi chạy lại run.bat (macOS, Linux: sh run.sh), thư viện tự tải về thư mục lib.
+//      Chạy bằng nút Run của VS Code, IntelliJ thì chạy libs.bat (sh libs.sh) trước.
 
 plugins {
     id 'java'
