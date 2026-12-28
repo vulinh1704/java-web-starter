@@ -31,11 +31,9 @@ public class WebServer {
     private static final Logger MAPPER_LOG = Logger.getLogger("org.apache.catalina.mapper.Mapper");
 
     private final int defaultPort;
-    private final String contextPath;
 
-    public WebServer(int defaultPort, String contextPath) {
+    public WebServer(int defaultPort) {
         this.defaultPort = defaultPort;
-        this.contextPath = contextPath;
     }
 
     public void start() throws Exception {
@@ -64,14 +62,14 @@ public class WebServer {
 
         // Bật máy chủ trước, ứng dụng sau: ứng dụng có lỗi thì máy chủ vẫn sống để báo nguyên nhân.
         StandardHost host = (StandardHost) tomcat.getHost();
-        AppLoader app = new AppLoader(contextPath);
+        AppLoader app = new AppLoader();
         host.getPipeline().addValve(new ErrorReportValve());
         host.getPipeline().addValve(app);
         host.setStartChildren(false);
         tomcat.start();
         app.load(addApplication(tomcat, project.resolve("src/main/webapp"), classes));
 
-        String url = "http://localhost:" + port + contextPath + "/";
+        String url = "http://localhost:" + port + "/";
         printBanner(url, port, portOwner);
         if (!restarted) {
             openBrowser(url);
@@ -82,7 +80,8 @@ public class WebServer {
     }
 
     private StandardContext addApplication(Tomcat tomcat, Path webapp, Path classes) {
-        StandardContext app = (StandardContext) tomcat.addWebapp(contextPath, webapp.toString());
+        // Tên rỗng: ứng dụng nằm ngay ở gốc, @WebServlet("/hello") mở bằng địa chỉ /hello.
+        StandardContext app = (StandardContext) tomcat.addWebapp("", webapp.toString());
         app.setParentClassLoader(WebServer.class.getClassLoader());
         app.setRequestCharacterEncoding("UTF-8");
         app.setResponseCharacterEncoding("UTF-8");

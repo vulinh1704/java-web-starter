@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-/** Trả lời các request gửi tới /shop/hello, ví dụ: /shop/hello?name=An */
+/** Trả lời các request gửi tới /hello, ví dụ: /hello?name=An */
 @WebServlet("/hello")
 public class HelloServlet extends HttpServlet {
 

@@ -37,7 +37,7 @@ Cài xong phải **mở terminal mới** rồi kiểm tra lại.
    | VS Code | Mở thư mục dự án, nhấn `F5`. Cần tiện ích [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack) |
    | IntelliJ IDEA | Mở thư mục dự án, bấm nút Run cạnh hàm `main` trong `Main.java` |
 
-3. Trình duyệt tự mở <http://localhost:8080/shop/>.
+3. Trình duyệt tự mở <http://localhost:8080/>.
 
 ## Cấu trúc dự án
 
@@ -73,8 +73,8 @@ sequenceDiagram
     participant B as Trình duyệt
     participant T as Tomcat (cổng 8080)
     participant S as HelloServlet
-    B->>T: GET /shop/hello?name=An
-    T->>T: /shop là ứng dụng này, /hello là HelloServlet
+    B->>T: GET /hello?name=An
+    T->>T: /hello là HelloServlet
     T->>S: doGet(request, response)
     S-->>T: ghi "Xin chào An" vào response
     T-->>B: 200 OK + HTML
@@ -88,7 +88,6 @@ sequenceDiagram
 | **Servlet** (`controller/`) | Lớp Java trả lời request. `@WebServlet("/hello")` cho biết nó phụ trách đường dẫn nào. |
 | **`webapp/`** | File trình duyệt tải được: HTML, CSS, JavaScript, ảnh, và trang JSP. |
 | **`webapp/WEB-INF/`** | Thư mục trình duyệt không mở trực tiếp được. Tạo khi cần để cất JSP hoặc `web.xml`. |
-| **`/shop`** | Tên ứng dụng trên địa chỉ (context path), khai báo trong `Main.java`. |
 | **`Main.java`** | Điểm bắt đầu của chương trình, bật Tomcat bằng một dòng lệnh. |
 
 ### Thư mục `tools/java/server`
@@ -108,7 +107,7 @@ Không cần đọc để học Servlet. Dành cho ai muốn biết Tomcat đư�
 
 ### Khác gì Tomcat cài rời?
 
-Tomcat cài rời là một chương trình riêng, ứng dụng được chép vào thư mục `webapps` của nó. Dự án này dùng **Tomcat nhúng**: Tomcat là thư viện nằm trong ứng dụng và được bật bằng hàm `main`. Spring Boot cũng làm như vậy. Cách viết servlet và JSP giống hệt nhau.
+Tomcat cài rời là một chương trình riêng, ứng dụng được chép vào thư mục `webapps` của nó. Dự án này dùng **Tomcat nhúng**: Tomcat là thư viện nằm trong ứng dụng và được bật bằng hàm `main`. Spring Boot cũng làm như vậy. Cách viết servlet và JSP giống hệt nhau. Chỉ khác địa chỉ: Tomcat cài rời thêm tên ứng dụng ở đầu, ví dụ `/shop/hello`, còn ở đây là `/hello`.
 
 ## Sửa code rồi xem kết quả
 
@@ -134,7 +133,7 @@ public class ProductServlet extends HttpServlet {
 }
 ```
 
-Mở <http://localhost:8080/shop/products>. Hai servlet không được dùng chung một đường dẫn.
+Mở <http://localhost:8080/products>. Hai servlet không được dùng chung một đường dẫn.
 
 ## Thêm thư viện
 
@@ -174,7 +173,7 @@ Không có mạng: chép thẳng file `.jar` vào `lib` rồi chạy lại.
 | Địa chỉ là 8081 thay vì 8080 | Cổng 8080 đang bị chương trình khác dùng. Dùng địa chỉ in trên màn hình là được. Muốn quay về 8080 thì đóng chương trình có tên ghi trên màn hình rồi chạy lại. |
 | `package ... does not exist` với thư viện vừa thêm | Chưa chạy lại `run.bat`. Dùng nút Run của IDE thì chạy `libs.bat` trước. |
 | `Could not find ...` khi tải thư viện | Sai tên hoặc sai phiên bản trong `lib/build.gradle`. |
-| Lỗi 404 | Sai đường dẫn, thiếu `/shop`, hoặc chưa có servlet cho đường dẫn đó. |
+| Lỗi 404 | Sai đường dẫn, hoặc chưa có servlet cho đường dẫn đó. |
 | Lỗi 405 | Servlet thiếu `doGet` hoặc `doPost` tương ứng với cách gửi. |
 | Lỗi 503 | Ứng dụng không khởi động được, ví dụ hai servlet trùng đường dẫn hoặc `@WebServlet` thiếu dấu `/`. Nguyên nhân ghi ngay trên trang. |
 | Lỗi 500 | Code Java ném exception. Đọc dòng `Root Cause` trên trang lỗi. |

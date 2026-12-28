@@ -20,14 +20,12 @@ class AppLoader extends ValveBase {
 
     private static final long MAX_WAIT_MS = 15_000;
 
-    private final String contextPath;
     private StandardContext app;
     private boolean loading = true;
     private String problem;
 
-    AppLoader(String contextPath) {
+    AppLoader() {
         super(true);
-        this.contextPath = contextPath;
     }
 
     /** Bật ứng dụng lần đầu. */
@@ -64,9 +62,7 @@ class AppLoader extends ValveBase {
         String found = waitUntilLoaded();
         if (found != null) {
             response.sendError(503, "Ứng dụng không khởi động được: " + found);
-        } else if (request.getRequestURI().equals("/")) {
-            response.sendRedirect(contextPath + "/");
-        } else if (request.getContext() == null && isForApp(request)) {
+        } else if (request.getContext() == null) {
             // Request tới lúc ứng dụng đang tắt để nạp lại: báo trình duyệt gửi lại y nguyên (307).
             String query = request.getQueryString() == null ? "" : "?" + request.getQueryString();
             response.setStatus(307);
@@ -74,10 +70,6 @@ class AppLoader extends ValveBase {
         } else {
             getNext().invoke(request, response);
         }
-    }
-
-    private boolean isForApp(Request request) {
-        return request.getRequestURI().startsWith(contextPath + "/");
     }
 
     private synchronized void setStatus(boolean loading, String problem) {
