@@ -46,7 +46,7 @@ Cài xong phải **mở terminal mới** rồi kiểm tra lại.
 | Vị trí | Dùng để |
 |---|---|
 | `src/main/java/controller` | Viết servlet, mỗi chức năng một lớp Java. Xem mẫu `HelloServlet`. |
-| `src/main/webapp` | Viết giao diện: HTML, CSS, ảnh, JSP. Trang chủ là `index.html`. |
+| `src/main/webapp` | Viết giao diện: JSP, CSS, ảnh. Trang chủ là `index.jsp`, chép ra làm mẫu khi cần tạo trang JSP mới. |
 | `build.gradle` | Thêm thư viện, mỗi thư viện một dòng. |
 
 **Bấm để chạy**
