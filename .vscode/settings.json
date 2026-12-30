@@ -7,5 +7,5 @@
   "gradle.autoDetect": "off",
   "java.debug.settings.hotCodeReplace": "never",
   "files.encoding": "utf8",
-  "files.exclude": { "bin": true, "out": true, "**/.gradle": true, ".idea": true, ".vscode": true, ".gitattributes": true }
+  "files.exclude": { "bin": true, "out": true, "build": true, "settings.gradle": true, "**/.gradle": true, ".idea": true, ".vscode": true, ".gitattributes": true }
 }

@@ -47,13 +47,13 @@ Cài xong phải **mở terminal mới** rồi kiểm tra lại.
 |---|---|
 | `src/main/java/controller` | Viết servlet, mỗi chức năng một lớp Java. Xem mẫu `HelloServlet`. |
 | `src/main/webapp` | Viết giao diện: HTML, CSS, ảnh, JSP. Trang chủ là `index.html`. |
-| `lib/build.gradle` | Thêm thư viện, mỗi thư viện một dòng. |
+| `build.gradle` | Thêm thư viện, mỗi thư viện một dòng. |
 
 **Bấm để chạy**
 
 | Vị trí | Dùng để |
 |---|---|
-| `run.bat`, `run.sh` | Chạy dự án. Vừa sửa `lib/build.gradle` thì tự tải thư viện rồi mới chạy. |
+| `run.bat`, `run.sh` | Chạy dự án. Vừa sửa `build.gradle` thì tự tải thư viện rồi mới chạy. |
 | `libs.bat`, `libs.sh` | Chỉ tải thư viện. Dùng khi bạn chạy dự án bằng nút Run của VS Code, IntelliJ. |
 
 **Để nguyên**
@@ -139,14 +139,14 @@ Mở <http://localhost:8080/products>. Hai servlet không được dùng chung m
 
 Dự án chỉ có sẵn Tomcat, đủ để viết Servlet và JSP. Các thư viện khác bạn tự thêm khi học tới:
 
-| Khi cần | Thêm vào `lib/build.gradle` |
+| Khi cần | Thêm vào `build.gradle` |
 |---|---|
 | JSTL: thẻ `<c:forEach>`, `<c:if>` trong JSP, phải đủ hai dòng | `implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'`<br>`implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.2'` |
 | Kết nối MySQL bằng JDBC, tự tải kèm `protobuf-java` | `implementation 'com.mysql:mysql-connector-j:9.7.0'` |
 
 Các bước, lấy ví dụ `jbcrypt` để mã hóa mật khẩu:
 
-1. Tìm thư viện trên [mvnrepository.com](https://mvnrepository.com), chọn phiên bản, chép dòng ở thẻ Gradle vào `lib/build.gradle`:
+1. Tìm thư viện trên [mvnrepository.com](https://mvnrepository.com), chọn phiên bản, chép dòng ở thẻ Gradle vào `build.gradle`:
 
    ```groovy
    dependencies {
@@ -163,11 +163,11 @@ Các bước, lấy ví dụ `jbcrypt` để mã hóa mật khẩu:
    .\run.bat
    ```
 
-   macOS, Linux: `sh run.sh`. Thấy `lib/build.gradle` vừa đổi, lệnh này tự tải thư viện về thư mục `lib` rồi mới chạy. Lần đầu nó tải thêm Gradle (khoảng 135 MB), các lần sau thì không.
+   macOS, Linux: `sh run.sh`. Thấy `build.gradle` vừa đổi, lệnh này tự tải thư viện về thư mục `lib` rồi mới chạy. Lần đầu nó tải thêm Gradle (khoảng 135 MB), các lần sau thì không.
 
 Chạy bằng nút Run của VS Code hoặc IntelliJ thì chạy `.\libs.bat` (macOS, Linux: `sh libs.sh`) trước, rồi mới bấm Run.
 
-Đổi phiên bản: sửa số trong `lib/build.gradle` rồi làm lại bước 2, file cũ được thay bằng file mới. Bỏ thư viện: xóa dòng khai báo và xóa file `.jar` trong `lib`. Nhớ commit cả thư mục `lib`.
+Đổi phiên bản: sửa số trong `build.gradle` rồi làm lại bước 2, file cũ được thay bằng file mới. Bỏ thư viện: xóa dòng khai báo và xóa file `.jar` trong `lib`. Nhớ commit cả thư mục `lib`.
 
 Không có mạng: chép thẳng file `.jar` vào `lib` rồi chạy lại.
 
@@ -179,7 +179,7 @@ Không có mạng: chép thẳng file `.jar` vào `lib` rồi chạy lại.
 | `Can JDK 17 tro len` | JDK trên máy quá cũ. Cài JDK 21, rồi trỏ `JAVA_HOME` sang bản mới nếu máy đang đặt biến này. |
 | Địa chỉ là 8081 thay vì 8080 | Cổng 8080 đang bị chương trình khác dùng. Dùng địa chỉ in trên màn hình là được. Muốn quay về 8080 thì đóng chương trình có tên ghi trên màn hình rồi chạy lại. |
 | `package ... does not exist` với thư viện vừa thêm | Chưa chạy lại `run.bat`. Dùng nút Run của IDE thì chạy `libs.bat` trước. |
-| `Could not find ...` khi tải thư viện | Sai tên hoặc sai phiên bản trong `lib/build.gradle`. |
+| `Could not find ...` khi tải thư viện | Sai tên hoặc sai phiên bản trong `build.gradle`. |
 | Lỗi 404 | Sai đường dẫn, hoặc chưa có servlet cho đường dẫn đó. |
 | Lỗi 405 | Servlet thiếu `doGet` hoặc `doPost` tương ứng với cách gửi. |
 | Lỗi 503 | Ứng dụng không khởi động được, ví dụ hai servlet trùng đường dẫn hoặc `@WebServlet` thiếu dấu `/`. Nguyên nhân ghi ngay trên trang. |
@@ -189,4 +189,14 @@ Không có mạng: chép thẳng file `.jar` vào `lib` rồi chạy lại.
 
 ## Thư viện đi kèm
 
-Danh sách, phiên bản và giấy phép nằm trong [lib/README.md](lib/README.md). Mã nguồn của dự án mẫu dùng giấy phép [MIT](LICENSE).
+Các file trong `lib` được tải nguyên bản từ Maven Central. Giấy phép của mỗi thư viện thuộc về tác giả của nó.
+
+| File | Dùng để | Giấy phép |
+|---|---|---|
+| `tomcat-embed-core-10.1.63.jar` | Máy chủ Tomcat và Servlet API (`jakarta.servlet`) | Apache 2.0 |
+| `tomcat-embed-jasper-10.1.63.jar` | Biên dịch trang JSP | Apache 2.0 |
+| `tomcat-embed-el-10.1.63.jar` | Biểu thức `${...}` trong JSP | Apache 2.0 |
+| `tomcat-annotations-api-10.1.63.jar` | Các annotation Tomcat cần dùng | Apache 2.0 |
+| `ecj-3.33.0.jar` | Trình biên dịch Java mà Jasper dùng cho JSP | EPL 2.0 |
+
+Mã nguồn của dự án mẫu dùng giấy phép [MIT](LICENSE).

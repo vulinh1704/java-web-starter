@@ -1,4 +1,10 @@
-// Phần xử lý của run.bat, libs.bat (run.sh, libs.sh): tải thư viện khai báo trong lib/build.gradle. Không cần sửa file này.
+// Phần xử lý của run.bat, libs.bat (run.sh, libs.sh): tải thư viện khai báo trong build.gradle. Không cần sửa file này.
+
+// File Gradle tự sinh ra nằm trong out, không tạo thêm thư mục build.
+layout.buildDirectory = file('out/gradle')
+
+// Để IDE vẫn hiểu đúng dự án khi mở bằng Gradle.
+sourceSets.main.java.srcDir 'tools/java'
 
 configurations {
     allLibs {
@@ -20,10 +26,10 @@ def stopRunning = {
 }
 
 tasks.register('libs') {
-    def folder = projectDir
+    def folder = file('lib')
     def declared = file('build.gradle')
     // Bản sao danh sách thư viện đã tải. run.bat so với build.gradle để biết có cần tải không.
-    def installed = file('../tools/gradle/installed.txt')
+    def installed = file('tools/gradle/installed.txt')
     def fromRun = project.hasProperty('run')
     def libs = configurations.allLibs.incoming.artifacts
     doLast {
@@ -60,7 +66,7 @@ tasks.register('libs') {
 
         // Không tự xóa file người dùng tự chép vào.
         folder.listFiles().findAll { it.name.endsWith('.jar') && !(it.name in wanted) }.each {
-            println "  ? ${it.name} khong co trong lib/build.gradle. Khong dung nua thi xoa file nay trong thu muc lib."
+            println "  ? ${it.name} khong co trong build.gradle. Khong dung nua thi xoa file nay trong thu muc lib."
         }
         installed.bytes = declared.bytes
         // Thông báo không dấu vì cửa sổ dòng lệnh Windows có thể không hiện được tiếng Việt.

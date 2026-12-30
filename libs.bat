@@ -22,8 +22,8 @@ rem run.bat goi file nay voi tham so "run": khong dung lai cho bam phim.
 set "RUN="
 if "%~1"=="run" set "RUN=-Prun"
 
-echo   Dang tai thu vien khai bao trong lib\build.gradle. Lan dau cho them vai phut de tai Gradle.
-"%JDK%java" -Dorg.gradle.daemon.idletimeout=120000 -jar tools\gradle\wrapper\gradle-wrapper.jar -p lib -q libs %RUN%
+echo   Dang tai thu vien khai bao trong build.gradle. Lan dau cho them vai phut de tai Gradle.
+"%JDK%java" -Dorg.gradle.daemon.idletimeout=120000 -jar tools\gradle\wrapper\gradle-wrapper.jar --project-cache-dir out/.gradle -q libs %RUN%
 if errorlevel 1 (
   echo.
   echo   Chua tai duoc. Doc dong "What went wrong" o tren: thuong la sai ten, sai phien ban hoac mat mang.

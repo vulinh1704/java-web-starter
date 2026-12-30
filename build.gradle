@@ -22,4 +22,4 @@ dependencies {
     implementation 'org.apache.tomcat.embed:tomcat-embed-jasper:10.1.63'
 }
 
-apply from: '../tools/gradle/libs.gradle'
+apply from: 'tools/gradle/libs.gradle'

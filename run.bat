@@ -18,8 +18,8 @@ if not defined JDK (
   exit /b 1
 )
 
-rem lib\build.gradle vua doi thi tai thu vien truoc khi chay.
-"%SystemRoot%\System32\fc.exe" /b lib\build.gradle tools\gradle\installed.txt > nul 2>&1
+rem build.gradle vua doi thi tai thu vien truoc khi chay.
+"%SystemRoot%\System32\fc.exe" /b build.gradle tools\gradle\installed.txt > nul 2>&1
 if errorlevel 1 (
   call "%~dp0libs.bat" run
   title Java Web Starter
