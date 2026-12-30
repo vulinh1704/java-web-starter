@@ -17,14 +17,9 @@ dependencies {
     // Thêm thư viện mới ở đây:
 
 
-    // Có sẵn trong thư mục lib, không cần sửa.
+    // Tomcat, có sẵn trong thư mục lib, không cần sửa.
     implementation 'org.apache.tomcat.embed:tomcat-embed-core:10.1.63'
     implementation 'org.apache.tomcat.embed:tomcat-embed-jasper:10.1.63'
-    implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.2'
-    implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'
-    implementation('com.mysql:mysql-connector-j:9.7.0') {
-        exclude group: 'com.google.protobuf'
-    }
 }
 
 apply from: '../tools/gradle/libs.gradle'

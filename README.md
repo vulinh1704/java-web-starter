@@ -1,6 +1,6 @@
 # Java Web Starter
 
-Dự án mẫu để học Java web (Servlet, JSP, JDBC). Tomcat và mọi thư viện cần dùng đã nằm sẵn trong dự án: **chỉ cần có JDK là chạy được**, không phải cài Tomcat, Maven hay plugin.
+Dự án mẫu để học Java web (Servlet, JSP, JDBC). Tomcat đã nằm sẵn trong dự án: **chỉ cần có JDK là chạy được**, không phải cài Tomcat, Maven hay plugin.
 
 ## Chạy dự án
 
@@ -137,7 +137,14 @@ Mở <http://localhost:8080/products>. Hai servlet không được dùng chung m
 
 ## Thêm thư viện
 
-Servlet, JSP, JSTL và trình kết nối MySQL đã có sẵn. Cần thêm thư viện khác, ví dụ `jbcrypt` để mã hóa mật khẩu:
+Dự án chỉ có sẵn Tomcat, đủ để viết Servlet và JSP. Các thư viện khác bạn tự thêm khi học tới:
+
+| Khi cần | Thêm vào `lib/build.gradle` |
+|---|---|
+| JSTL: thẻ `<c:forEach>`, `<c:if>` trong JSP, phải đủ hai dòng | `implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'`<br>`implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.2'` |
+| Kết nối MySQL bằng JDBC, tự tải kèm `protobuf-java` | `implementation 'com.mysql:mysql-connector-j:9.7.0'` |
+
+Các bước, lấy ví dụ `jbcrypt` để mã hóa mật khẩu:
 
 1. Tìm thư viện trên [mvnrepository.com](https://mvnrepository.com), chọn phiên bản, chép dòng ở thẻ Gradle vào `lib/build.gradle`:
 
@@ -176,6 +183,7 @@ Không có mạng: chép thẳng file `.jar` vào `lib` rồi chạy lại.
 | Lỗi 404 | Sai đường dẫn, hoặc chưa có servlet cho đường dẫn đó. |
 | Lỗi 405 | Servlet thiếu `doGet` hoặc `doPost` tương ứng với cách gửi. |
 | Lỗi 503 | Ứng dụng không khởi động được, ví dụ hai servlet trùng đường dẫn hoặc `@WebServlet` thiếu dấu `/`. Nguyên nhân ghi ngay trên trang. |
+| Lỗi 500: `Unable to get JAR resource ... jakarta.tags.core` | Chưa thêm thư viện JSTL. Xem phần [Thêm thư viện](#thêm-thư-viện). |
 | Lỗi 500 | Code Java ném exception. Đọc dòng `Root Cause` trên trang lỗi. |
 | `package javax.servlet does not exist` | Code mẫu cũ. Tomcat 10 dùng `jakarta.servlet`. |
 
