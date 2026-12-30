@@ -25,7 +25,7 @@ if errorlevel 1 (
   title Java Web Starter
 )
 
-"%JDK%javac" -encoding UTF-8 -d out\boot -cp "lib/*" -sourcepath "src/main/java;tools/java" src/main/java/com/codegym/shop/Main.java
+"%JDK%javac" -encoding UTF-8 -d out\boot -cp "lib/*" -sourcepath "src/main/java;tools/java" src/main/java/Main.java
 if errorlevel 1 (
   echo.
   echo   Can JDK 17 tro len. Ban dang dung:
@@ -33,5 +33,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-"%JDK%java" -Dshop.compile=true -cp "out/boot;lib/*" com.codegym.shop.Main
+"%JDK%java" -Dshop.compile=true -cp "out/boot;lib/*" Main
 if errorlevel 1 pause

@@ -5,7 +5,7 @@
       "type": "java",
       "name": "Chạy trang web",
       "request": "launch",
-      "mainClass": "com.codegym.shop.Main",
+      "mainClass": "Main",
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
     }

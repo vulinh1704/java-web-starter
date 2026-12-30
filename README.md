@@ -45,7 +45,7 @@ Cài xong phải **mở terminal mới** rồi kiểm tra lại.
 
 | Vị trí | Dùng để |
 |---|---|
-| `src/main/java/com/codegym/shop/controller` | Viết servlet, mỗi chức năng một lớp Java. Xem mẫu `HelloServlet`. |
+| `src/main/java/controller` | Viết servlet, mỗi chức năng một lớp Java. Xem mẫu `HelloServlet`. |
 | `src/main/webapp` | Viết giao diện: HTML, CSS, ảnh, JSP. Trang chủ là `index.html`. |
 | `lib/build.gradle` | Thêm thư viện, mỗi thư viện một dòng. |
 
